@@ -1,11 +1,6 @@
 { config, pkgs, ... }:
 # [ PLEASE READ ALL THE COMMENTS ]
-# [ you will see here some WI-FI drivers configuration for aic8800, if you dont use it, just remove it. ]
-# [ sure, change things here just if you know what are you doing, every configuration have a comment explaining what thats does. ]
-
-let
-  aic8800 = config.boot.kernelPackages.callPackage ./aic8800.nix {};
-in
+# [ change things here just if you know what are you doing, every configuration have a comment explaining what thats does. ]
 
 {
  imports = [
@@ -38,21 +33,6 @@ hardware.firmwareCompression = "none";
 hardware.cpu.intel.updateMicrocode = true;
 services.fstrim.enable = true;
 services.irqbalance.enable = true;
-boot.extraModprobeConfig = ''
-      options aic_load_fw aic_fw_path=${config.hardware.firmware}/lib/firmware/aic8800
-'';
-# [ aic8800 driver configuration ]
-boot.extraModulePackages = [
-    aic8800
-];
-boot.kernelModules = [
-    "aic_load_fw"
-    "aic8800_fdrv"
-  ];
-
-  hardware.firmware = [
-    aic8800
-  ];
 # [ systemd boot as default ]
 boot.loader.systemd-boot.enable = true;
 boot.loader.efi.canTouchEfiVariables = true;
@@ -92,6 +72,7 @@ fonts = {
   fontconfig.enable = true;
   packages = with pkgs; [
     nerd-fonts.terminess-ttf
+    nerd-fonts.iosevka
   ];
 };
 # [ xserver services configs ]
